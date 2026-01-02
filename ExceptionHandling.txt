@@ -1,0 +1,34 @@
+import java.util.Scanner;
+class Avdhut extends RuntimeException {
+    public Avdhut(String message) {
+        super(message);
+    }
+}
+
+class BankAccount {
+    double amount;
+    double withdrawal;
+
+    void show() {
+        if (amount < withdrawal) {
+            throw new Avdhut("Insufficient Amount");
+        } else {
+            System.out.println("Successfully Withdrawn: " + withdrawal);
+            System.out.println("Remaining Balance: " + (amount - withdrawal));
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        BankAccount b1 = new BankAccount();
+
+        System.out.print("Enter Account Balance: ");
+        b1.amount = sc.nextDouble();
+
+        System.out.print("Enter Withdrawal Amount: ");
+        b1.withdrawal = sc.nextDouble();
+
+        b1.show();
+    }
+}
